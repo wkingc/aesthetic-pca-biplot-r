@@ -1,0 +1,1 @@
+quarto render aesthetic_pca_biplot_r.qmd

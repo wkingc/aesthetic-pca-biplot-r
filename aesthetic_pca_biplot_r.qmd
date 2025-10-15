@@ -1,26 +1,40 @@
 ---
 title: "A More Aesthetic PCA Biplot in R"
 author: "Wade K. Copeland"
-bibliography: aesthetic_pca_biplot.bib
-biblio-style: apalike
-link-citations: yes
-output:  
-  bookdown::html_document2:
-    theme: default
-    highlight: textmate
-    code_folding: show
-    mathjax: default
-    self_contained: TRUE
-    number_sections: FALSE
+date: last-modified
+date-format: "MMMM DD, YYYY"
+output-file: index.html
+bibliography: references.bib
+format:
+    html:
+        embed-resources: true
+        code-overflow: wrap
+        page-layout: full
+        code-fold: false
+        toc: true
+        toc-location: left
+        toc-depth: 2
+        toc-expand: 2
+        html-math-method: katex
+        code-tools:
+            source: true
+            toggle: true
+            caption: "Source Code"
+number-sections: false
+appendix-style: plain
+engine: jupyter
+knitr:
+    opts_knit:
+        root.dir: "./"
 ---
 
 # Introduction
 
-It is not an overstatement to say that the default output for a Principal Components Analysis (PCA) biplot using the <b>biplot()</b> function in R is <i>gross</i>.  An example of how bad it can be without modification is shown below using the farmworker stress data (discussed in detail at <a href="https://wkingc.github.io/pca-with-application/" target="_blank">hhttps://wkingc.github.io/pca-with-application/</a>).
+It is not an overstatement to say that the default output for a Principal Components Analysis (PCA) biplot using the <b>biplot()</b> function in R is <i>gross</i>.  An example of how bad it can be without modification is shown below using the farmworker stress data (discussed in detail at <a href="https://wkingc.github.io/pca-with-application/" target="_blank">https://wkingc.github.io/pca-with-application/</a>).
 
 ![](farmstressS1_default_biplot.png)
 
-This presentation will show how to use the output from the <b>prcomp()</b> function with the <i>ggplot2</i> library to create a more aesthetically pleasing and informative PCA biplot [@ggplot2].  Throughout, this presentation uses the R programming language and assumes the end user is taking advantage of RStudio IDE to compile their R markdown files into HTML [@Rlang2020; @Rstudio2020].  All of the files needed to reproduce these results can be downloaded from the Git repository <a href="https://github.com/wkingc/aesthetic-pca-biplot" target="_blank">https://github.com/wkingc/aesthetic-pca-biplot</a>.
+This tutorial will show how to use the output from the <b>prcomp()</b> function with the <i>ggplot2</i> library to create a more aesthetically pleasing and informative PCA biplot [@ggplot2].  This tutorial uses the R programming language [@Rlang2020].  All of the files needed to reproduce these results can be downloaded from the Git repository <a href="https://github.com/wkingc/aesthetic-pca-biplot-r/" target="_blank">https://github.com/wkingc/aesthetic-pca-biplot-r/</a>.
 
 # Libraries
 
@@ -158,7 +172,7 @@ p4 <- p3 +
 p4
 ```
 
-# Session Info
+# R Session Information
 
 ```{r sessionInfo, eval = TRUE, echo = TRUE, results = TRUE, warning = FALSE, message = FALSE}
 sessionInfo()
