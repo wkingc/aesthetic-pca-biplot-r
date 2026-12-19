@@ -1,7 +1,7 @@
 ---
 title: "A More Aesthetic PCA Biplot in R"
 author: "Wade K. Copeland"
-date: last-modified
+date: today
 date-format: "MMMM DD, YYYY"
 output-file: index.html
 bibliography: references.bib
@@ -22,7 +22,7 @@ format:
             caption: "Source Code"
 number-sections: false
 appendix-style: plain
-engine: jupyter
+engine: knitr
 knitr:
     opts_knit:
         root.dir: "./"
@@ -160,7 +160,7 @@ We can make some finish touches by updating the basic theme to make the plot loo
 p4 <- p3 + 
     theme(
         axis.line = element_line(colour = "black"),
-        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
         axis.text = element_text(size = 12),
         axis.text.x = element_text(angle = 50, hjust = 1),
         axis.title = element_text(size = 12),

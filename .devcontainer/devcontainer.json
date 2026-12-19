@@ -1,0 +1,15 @@
+{
+  "name": "PCA biplot (R and Quarto)",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "postCreateCommand": "Rscript -e 'renv::restore(prompt = FALSE)'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "openai.chatgpt",
+        "ms-vscode.live-server",
+        "quarto.quarto"
+      ]
+    }
+  }
+}
